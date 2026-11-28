@@ -14,7 +14,11 @@ jobs:
       - name: Compile arm64 iOS dylib
         run: |
           SDK=$(xcrun --sdk iphoneos --show-sdk-path)
-          clang++ -arch arm64 -isysroot "$SDK" -miphoneos-version-min=14.0             -dynamiclib -fobjc-arc -O2             -framework Foundation -framework UIKit -framework QuartzCore             -install_name @rpath/9KingsModMenu.dylib             -o 9KingsModMenu.dylib Tweak.mm
+          xcrun --sdk iphoneos clang++ -target arm64-apple-ios14.0 -isysroot "$SDK" \
+            -dynamiclib -fobjc-arc -O2 \
+            -framework Foundation -framework UIKit -framework QuartzCore -framework CoreGraphics \
+            -install_name @rpath/9KingsModMenu.dylib \
+            -o 9KingsModMenu.dylib Tweak.mm
           file 9KingsModMenu.dylib
 
       - name: Upload 9KingsModMenu.dylib
